@@ -192,10 +192,6 @@ func withJWTAuth(handlerFunc http.HandlerFunc, store Storage) http.HandlerFunc {
 
 		claims := token.Claims.(jwt.MapClaims)
 
-		// panic(int64(claims["accountNumber"].(float64)) )
-		fmt.Println("account data", account.Number)
-		fmt.Printf("1: %s 2: %s", int64(claims["accountNumber"].(float64)), int64(account.Number))
-
 		if int64(claims["accountNumber"].(float64)) != int64(account.Number) {
 			permissionDenied(w)
 			return
