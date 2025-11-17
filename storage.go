@@ -139,8 +139,8 @@ func scanIntoAccount(rows *sql.Rows) (*Account, error) {
 		&account.ID,
 		&account.FirstName,
 		&account.LastName,
-		&account.Number,
 		&account.Balance,
+		&account.Number,
 		&account.CreatedAt,
 	); err != nil {
 		return nil, err
