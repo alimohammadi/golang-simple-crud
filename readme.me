@@ -1,0 +1,72 @@
+
+/*
+myapp/
+├── cmd/
+│   └── api/
+│       └── main.go
+│
+├── internal/
+│   ├── config/
+│   │   └── config.go
+│   │
+│   ├── database/
+│   │   └── postgres.go
+│   │
+│   ├── redis/
+│   │   └── redis.go
+│   │
+│   ├── http/
+│   │   ├── handlers/
+│   │   │   ├── auth.go
+│   │   │   ├── user.go
+│   │   │   └── health.go
+│   │   ├── middleware/
+│   │   │   ├── auth.go
+│   │   │   └── logger.go
+│   │   └── router.go
+│   │
+│   ├── services/
+│   │   ├── user_service.go
+│   │   ├── auth_service.go
+│   │   └── payment_service.go
+│   │
+│   ├── repository/
+│   │   ├── user_repo.go
+│   │   ├── account_repo.go
+│   │   └── transaction_repo.go
+│   │
+│   ├── models/
+│   │   ├── user.go
+│   │   ├── account.go
+│   │   └── transaction.go
+│   │
+│   ├── utils/
+│   │   ├── hash.go
+│   │   ├── jwt.go
+│   │   ├── validator.go
+│   │   └── logger.go
+│   │
+│   └── app/
+│       └── app.go
+│
+├── pkg/   (optional)
+│   └── public_sdk_functions.go
+│
+├── migrations/
+│   └── *.sql
+│
+├── scripts/
+│   ├── run.sh
+│   ├── seed.go
+│   └── dev.sh
+│
+├── build/
+│   ├── Dockerfile
+│   └── ci.yml
+│
+├── .env
+├── go.mod
+├── go.sum
+└── README.md
+
+*/
