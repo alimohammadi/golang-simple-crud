@@ -16,6 +16,7 @@ import (
 	database "github.com/wingo-bingo/streaming/internal/database"
 	internalHttp "github.com/wingo-bingo/streaming/internal/http"
 	rediscfg "github.com/wingo-bingo/streaming/internal/redis"
+	"github.com/wingo-bingo/streaming/internal/services"
 )
 
 /*
@@ -52,6 +53,7 @@ func main() {
 		Logger: logger,
 		Cache:  redisClient,
 		Models: data.NewModels(db),
+		Auth:   services.AuthService{Secret: []byte("your-secret-key")},
 	}
 
 	router := internalHttp.NewRouter(app)

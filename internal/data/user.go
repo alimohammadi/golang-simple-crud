@@ -89,7 +89,7 @@ func (m UserModel) GetByEmail(email string) (*models.User, error) {
 
 func (m UserModel) GetByUsername(username string) (*models.User, error) {
 	query := `
-        SELECT id, createdAt, username, email, version
+        SELECT id, createdAt, username, email
         FROM users
         WHERE username = $1
     `
@@ -100,7 +100,29 @@ func (m UserModel) GetByUsername(username string) (*models.User, error) {
 	defer cancel()
 
 	err := m.DB.QueryRowContext(ctx, query, username).
-		Scan(&user.ID, &user.CreatedAt, &user.Username, &user.Email, &user.Version)
+		Scan(&user.ID, &user.CreatedAt, &user.Username, &user.Email)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &user, nil
+}
+
+func (m UserModel) GetPassByUsername(username string) (*models.User, error) {
+	query := `
+        SELECT id, password
+        FROM users
+        WHERE username = $1
+    `
+
+	var user models.User
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*3)
+	defer cancel()
+
+	err := m.DB.QueryRowContext(ctx, query, username).
+		Scan(&user.ID, &user.Password)
 
 	if err != nil {
 		return nil, err

@@ -11,6 +11,7 @@ import (
 	"github.com/go-redis/redis/v8"
 	cfgpkg "github.com/wingo-bingo/streaming/internal/config"
 	"github.com/wingo-bingo/streaming/internal/data"
+	"github.com/wingo-bingo/streaming/internal/services"
 )
 
 type Envelope map[string]interface{}
@@ -20,6 +21,7 @@ type Application struct {
 	Logger *log.Logger
 	Cache  *redis.Client
 	Models data.Models
+	Auth   services.AuthService
 }
 
 func (app *Application) ErrorResponse(w http.ResponseWriter, status int, message interface{}) {

@@ -1,7 +1,6 @@
 package config
 
 import (
-	"os"
 	"time"
 )
 
@@ -43,8 +42,8 @@ func Load() Config {
 			MaxIdleTime:  time.Minute,
 		},
 		Redis: RedisConfig{
-			Addr:     os.Getenv("REDIS_ADDR"),
-			Password: os.Getenv("REDIS_PASSWORD"),
+			Addr:     "localhost:6379",
+			Password: "mysecretpassword",
 			DB:       0,
 		},
 	}

@@ -8,13 +8,21 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/golang-jwt/jwt"
 	app "github.com/wingo-bingo/streaming/internal/app"
 	"github.com/wingo-bingo/streaming/internal/models"
 	"golang.org/x/crypto/bcrypt"
 )
 
+var jwtKey = []byte("secret_key")
+
 type AuthHandler struct {
 	App *app.Application
+}
+
+type Claims struct {
+	Username string `json:"username"`
+	jwt.StandardClaims
 }
 
 func NewAuthHandler(a *app.Application) *AuthHandler {
@@ -193,4 +201,61 @@ func (a *AuthHandler) VerifyAndRegisterUserHandler(w http.ResponseWriter, r *htt
 		"message": "User registered successfully",
 		"data":    user,
 	}, nil)
+}
+
+func (a *AuthHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
+	var input struct {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+
+	err := a.App.ReadJSON(w, r, &input)
+	if err != nil {
+		a.App.ErrorResponse(w, http.StatusBadRequest, "Invalid request payload")
+		return
+	}
+
+	if input.Username == "" || input.Password == "" {
+		a.App.ErrorResponse(w, http.StatusBadRequest, "username and password are required")
+		return
+	}
+
+	/* ---------------- Get User Data From Database ---------------- */
+	userData, err := a.App.Models.User.GetPassByUsername(input.Username)
+	if err != nil {
+		a.App.ErrorResponse(w, http.StatusBadGateway, "error occured")
+		return
+	}
+
+	/* ---------------- Validate Password ---------------- */
+	err = bcrypt.CompareHashAndPassword([]byte(userData.Password), []byte(input.Password))
+	if err != nil {
+		a.App.ErrorResponse(w, http.StatusInternalServerError, "Failed to process password")
+		return
+	}
+
+	expirationTime := time.Now().Add(time.Minute * 5)
+	claims := &Claims{
+		Username: input.Username,
+		StandardClaims: jwt.StandardClaims{
+			ExpiresAt: expirationTime.Unix(),
+		},
+	}
+
+	// Generate JWT Token
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	tokenString, err := token.SignedString(jwtKey)
+	if err != nil {
+		a.App.ErrorResponse(w, http.StatusInternalServerError, "Failed to generate token")
+		return
+	}
+
+	// Save token in cookie
+	http.SetCookie(w, &http.Cookie{
+		Name:    "token",
+		Value:   tokenString,
+		Expires: expirationTime,
+	})
+
+	fmt.Println("token", userData, tokenString)
 }
