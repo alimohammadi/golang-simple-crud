@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"fmt"
 	"net/http"
 
 	"github.com/wingo-bingo/streaming/internal/app"
@@ -27,7 +26,6 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 	// Fetch user from database
 	user, err := h.App.Models.User.GetByUsername(username)
 	if err != nil {
-		fmt.Printf("errrrr", err)
 		h.App.ErrorResponse(w, http.StatusInternalServerError, "Failed to fetch user")
 		return
 	}
@@ -38,6 +36,6 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 	// Return profile JSON
 	h.App.WriteJSON(w, http.StatusOK, app.Envelope{
 		"success": true,
-		"data": user,
+		"data":    user,
 	}, nil)
 }

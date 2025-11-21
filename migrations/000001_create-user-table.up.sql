@@ -5,4 +5,5 @@ CREATE TABLE IF NOT EXISTS users (
     phoneNumber text UNIQUE,
     email text UNIQUE,
     password text NOT NULL,
+    assignedGames JSONB DEFAULT '[]',
 );
